@@ -1,55 +1,36 @@
-const canvas = document.createElement("canvas");
-const ctx = canvas.getContext("2d");
-document.getElementById("particles").appendChild(canvas);
+// === Fundo com partículas douradas ===
+particlesJS("particles-js", {
+  particles: {
+    number: { value: 80 },
+    color: { value: "#d4af37" },
+    shape: { type: "circle" },
+    opacity: { value: 0.5, random: true },
+    size: { value: 3, random: true },
+    move: { enable: true, speed: 1.2, direction: "none", random: true, out_mode: "out" }
+  },
+  interactivity: {
+    detect_on: "canvas",
+    events: { onhover: { enable: false }, onclick: { enable: false } },
+    modes: {}
+  },
+  retina_detect: true
+});
 
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+// === Transição automática para os links ===
+document.addEventListener("DOMContentLoaded", () => {
+  const intro = document.querySelector(".intro");
+  const links = document.querySelector(".links-section");
 
-const particles = [];
-const numParticles = 80;
+  setTimeout(() => {
+    intro.style.opacity = 0;
+    intro.style.transition = "opacity 1.5s ease";
 
-class Particle {
-  constructor() {
-    this.x = Math.random() * canvas.width;
-    this.y = Math.random() * canvas.height;
-    this.size = Math.random() * 2;
-    this.speedX = (Math.random() - 0.5) * 0.3;
-    this.speedY = (Math.random() - 0.5) * 0.3;
-  }
-
-  update() {
-    this.x += this.speedX;
-    this.y += this.speedY;
-    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-  }
-
-  draw() {
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(212,175,55,0.8)";
-    ctx.shadowBlur = 15;
-    ctx.shadowColor = "#ffcc33";
-    ctx.fill();
-  }
-}
-
-for (let i = 0; i < numParticles; i++) {
-  particles.push(new Particle());
-}
-
-function animate() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.globalCompositeOperation = "lighter";
-  particles.forEach(p => {
-    p.update();
-    p.draw();
-  });
-  requestAnimationFrame(animate);
-}
-animate();
-
-window.addEventListener("resize", () => {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+    setTimeout(() => {
+      intro.style.display = "none";
+      links.style.display = "flex";
+      links.style.opacity = 0;
+      links.style.transition = "opacity 1.5s ease";
+      setTimeout(() => (links.style.opacity = 1), 50);
+    }, 1500);
+  }, 3000);
 });
